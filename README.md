@@ -1,21 +1,20 @@
 # LeaveFlow — Employee Leave Management System
 
-A system for managing employee leave requests, connected to an ASP.NET Core Web API backend.
-
-Built as part of my exploration of full-stack development using Angular and .NET.
+This is the backend API for **LeaveFlow**, an employee leave management system.  
+It provides endpoints to create, read, update, delete, approve, and reject leave requests. Built with **ASP.NET Core 8** and **Entity Framework Core**.
 
 ---
 
 ## Quick Start
 
 ### Prerequisites
-- Node.js v18+ (v22 recommended)
-- npm v9+
-- Angular CLI v18
-- .NET 8 SDK
+### Prerequisites
+- [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
+- SQL Server / LocalDB
+- (Optional) [Postman](https://www.postman.com/) or any REST client
 
 ### 1. Clone the repository
-git clone https://github.com/BeckhamBkm/EmployeeLeaveManagement.git
+git clone [https://github.com/BeckhamBkm/EmployeeLeaveManagementBackend]
 cd leavemanagement
 
 ### 2. Start the backend
@@ -27,23 +26,10 @@ dotnet run
 Backend runs on:
 https://localhost:7261
 
-### 3. Start the frontend
-cd frontend
-npm install
-ng serve
-
-Open in browser:
-http://localhost:4200
-
----
-
 ## Backend API
 
 Base URL:
 https://localhost:7261
-
-Configured in:
-src/environments/environment.ts
 
 ### API Endpoints
 
@@ -77,60 +63,25 @@ src/environments/environment.ts
   "comments": null
 }
 
-**LeaveType values:** Annual | Sick | Family Responsibility  
-**Status values:** Pending | Approved | Rejected
-
----
-
-## Features
-
-- **Dashboard**: Displays total requests, pending/approved/rejected counts, and recent activity
-- **Leave List**: Search, filter, sort, and paginate leave requests with delete functionality
-- **Create Request**: Form with validation and automatic working-days calculation
-- **Edit Request**: Pre-filled form with ability to update status and admin fields
-- **Detail View**: Full request details with approve/reject actions and comments
-- **Responsive UI**: Mobile-friendly layout with sidebar navigation
-
----
 
 ## Project Structure
-
-src/
-├── app/
-│   ├── components/
-│   │   ├── dashboard/
-│   │   ├── leave-list/
-│   │   ├── leave-form/
-│   │   ├── leave-detail/
-│   │   └── navbar/
-│   ├── models/
-│   │   └── leave-request.model.ts
-│   ├── services/
-│   │   └── leave-request.service.ts
-│   ├── app.routes.ts
-│   ├── app.config.ts
-│   └── app.component.ts
-├── environments/
-│   └── environment.ts
-├── styles.scss
-├── main.ts
-└── index.html
+EmployeeLeaveManagementSystem/
+├── Controllers/
+│   └── LeaveRequestsController.cs
+├── Data/
+│   ├── ApplicationDbContext.cs
+│   └── Migrations/
+├── Models/
+│   └── LeaveRequest.cs
+├── Services/
+│   └── LeaveRequestService.cs
+├── Program.cs
+├── appsettings.json
+└── EmployeeLeaveManagementSystem.csproj
 
 ---
 
-## Configuration
-
-Update the API URL in:
-
-src/environments/environment.ts
-
-export const environment = {
-  production: false,
-  apiUrl: 'https://localhost:7261'
-};
-
----
-
+## Configuratio
 ## 🔒 CORS Configuration (.NET)
 
 builder.Services.AddCors(options =>
